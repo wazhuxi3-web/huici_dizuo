@@ -1,0 +1,42 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "width": 1024,
+      "options": 202,
+      "bounds": {
+        "width": 1024,
+        "scroll": 1024,
+        "svgs": 6,
+        "axes": 12
+      }
+    },
+    {
+      "width": 736,
+      "options": 202,
+      "bounds": {
+        "width": 736,
+        "scroll": 736,
+        "svgs": 6,
+        "axes": 12
+      }
+    },
+    {
+      "width": 360,
+      "options": 202,
+      "bounds": {
+        "width": 360,
+        "scroll": 360,
+        "svgs": 6,
+        "axes": 12
+      }
+    }
+  ],
+  "errors": [],
+  "horizonSwitch": true,
+  "periodSwitch": true,
+  "hQuantileSwitch": true,
+  "eventSelection": true,
+  "scatterSelection": true,
+  "missingLabels": true
+}

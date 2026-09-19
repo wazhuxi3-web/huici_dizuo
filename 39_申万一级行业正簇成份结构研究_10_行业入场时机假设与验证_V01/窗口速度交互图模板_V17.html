@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>窗口、速度与持续性的交互关系</title>
+<style>body{font:16px "Microsoft YaHei",sans-serif;margin:24px;color:#203044;background:#fff}h1{font-size:25px;font-weight:500;margin:0 0 8px}p{margin:8px 0}.panels{display:grid;grid-template-columns:1fr 1fr;gap:20px}svg{width:100%;display:block}svg text{font:14px "Microsoft YaHei",sans-serif;fill:#203044}.axis path,.axis line{stroke:#b8c5cf}.legend{display:flex;gap:24px;flex-wrap:wrap;margin:16px 0}.line{display:inline-block;width:28px;border-top:3px solid;margin:0 8px 4px 0}.note{font-size:14px;color:#4a596a}@media(max-width:700px){.panels{grid-template-columns:1fr}}</style></head>
+<body><h1>观察窗口变长，是否就应放弃高速？</h1>
+<p>冻结V09 · 四窗口历史H均有效的196笔共同买点 · 全期2015—2022 · 每边10基点</p>
+<div class="legend"><span><i class="line" style="border-color:#246caa"></i>中段：H50＜V≤H90</span><span><i class="line" style="border-color:#cf6332"></i>高速：V＞H90</span></div>
+<div class="panels" id="panels"></div>
+<p class="note">点旁为组内买点数，* 表示不足20笔。每笔按对应窗口重新分组；连线用于比较分组结果，不表示同一批入选买点收益随窗口改变。</p>
+<p class="note">P在25—50：6日中段较好；P在50—75：高速组较好。差异未呈现统一的“窗口越长，高速越差”。四图使用同一收益刻度。</p>
+<script>__D3__</script><script type="application/json" id="data">__DATA__</script>
+<script>
+const data=JSON.parse(document.getElementById('data').textContent),host=document.getElementById('panels');
+const ymin=d3.min(data,d=>Math.min(d['均值10'],d['均值20']))*100,ymax=d3.max(data,d=>Math.max(d['均值10'],d['均值20']))*100;
+for(const p of ['P25—50','P50—75'])for(const h of [10,20]){const div=document.createElement('div');host.append(div);const w=650,ht=330,m={l:78,r:35,t:38,b:58},s=d3.select(div).append('svg').attr('viewBox',`0 0 ${w} ${ht}`).attr('role','img').attr('aria-label',`${p}，${h}日平均扣费收益`),x=d3.scaleLinear().domain([2.8,6.2]).range([m.l,w-m.r]),y=d3.scaleLinear().domain([ymin-1.1,ymax+1.1]).range([ht-m.b,m.t]);
+s.append('text').attr('x',m.l).attr('y',22).style('font-size','19px').text(`${p==='P25—50'?'25≤P＜50':'50≤P＜75'} ｜ ${h}日平均扣费收益`);
+s.append('rect').attr('x',m.l).attr('y',m.t).attr('width',w-m.l-m.r).attr('height',ht-m.t-m.b).attr('fill','none').attr('stroke','#d5dee4');
+s.append('g').attr('class','axis').attr('transform',`translate(0,${ht-m.b})`).call(d3.axisBottom(x).tickValues([3,4,5,6]).tickFormat(d=>d+'日'));
+s.append('g').attr('class','axis').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d=>d+'%'));
+s.append('line').attr('x1',m.l).attr('x2',w-m.r).attr('y1',y(0)).attr('y2',y(0)).attr('stroke','#b8c5cf').attr('stroke-dasharray','4 4');
+s.append('text').attr('x',(m.l+w-m.r)/2).attr('y',ht-10).attr('text-anchor','middle').text('排名路径观察窗口');s.append('text').attr('transform',`translate(20,${ht/2}) rotate(-90)`).attr('text-anchor','middle').text('平均扣费收益');
+for(const [speed,color,offset] of [['中段','#246caa',17],['高速','#cf6332',-12]]){const z=data.filter(d=>d['P分层']===p&&d['速度']===speed).sort((a,b)=>a['窗口']-b['窗口']);s.append('path').datum(z).attr('d',d3.line().x(d=>x(d['窗口'])).y(d=>y(d['均值'+h]*100))).attr('fill','none').attr('stroke',color).attr('stroke-width',2.5);for(const d of z){const other=data.find(a=>a['P分层']===p&&a['窗口']===d['窗口']&&a['速度']!==speed),dy=d['均值'+h]>other['均值'+h]?-12:19;s.append('circle').attr('cx',x(d['窗口'])).attr('cy',y(d['均值'+h]*100)).attr('r',4).attr('fill',color);s.append('text').attr('x',x(d['窗口'])).attr('y',y(d['均值'+h]*100)+dy).attr('text-anchor','middle').text(d['事件数']+'笔'+(d['事件数']<20?'*':''))}}
+}
+document.documentElement.dataset.ready='true';
+</script></body></html>

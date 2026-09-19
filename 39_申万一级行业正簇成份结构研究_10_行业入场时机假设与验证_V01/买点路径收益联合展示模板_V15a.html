@@ -1,0 +1,119 @@
+<div id="v09-path-returns-v15a">
+<style>
+#v09-path-returns-v15a {position:relative;color:var(--foreground)}
+#v09-path-returns-v15a .facets {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#v09-path-returns-v15a .plot svg {display:block;width:100%;overflow:visible}
+#v09-path-returns-v15a svg text {fill:var(--foreground);font-size:12px}
+#v09-path-returns-v15a .selected {stroke:var(--foreground);stroke-width:2.5}
+#v09-path-returns-v15a .legend {display:flex;flex-wrap:wrap;gap:12px;margin:8px 0}
+#v09-path-returns-v15a .detail {margin-top:16px}
+#v09-path-returns-v15a .tooltip {position:absolute;pointer-events:none;padding:8px;background:var(--popover);color:var(--popover-foreground);z-index:2;max-width:260px}
+#v09-path-returns-v15a td {white-space:nowrap}
+#v09-path-returns-v15a th {min-width:70px}
+#v09-path-returns-v15a .group-key {margin:8px 0 10px;line-height:1.65}
+#v09-path-returns-v15a .group-key strong {color:var(--foreground)}
+#v09-path-returns-v15a .group-table thead th {vertical-align:bottom;white-space:normal;line-height:1.35}
+#v09-path-returns-v15a .group-name {display:block;font-weight:700}
+#v09-path-returns-v15a .group-condition {display:block;margin-top:4px;color:var(--muted-foreground);font-size:12px;font-weight:400;white-space:normal}
+#v09-path-returns-v15a .group-table td {line-height:1.55}
+@media(max-width:620px){#v09-path-returns-v15a .facets {grid-template-columns:1fr}}
+</style>
+<h3>V09买点：排名路径与后续收益</h3>
+<div class="viz-controls">
+<label class="form-label">未来收益期限<select data-h class="form-select"><option value="1">1个交易日</option><option value="3">3个交易日</option><option value="5">5个交易日</option><option value="10" selected>10个交易日</option><option value="20">20个交易日</option></select></label>
+<label class="form-label">样本区间<select data-period class="form-select"><option value="全期">全期 · 全部202买点</option><option value="主区间2018—2022">2018—2022 · 历史主评价</option></select></label>
+<label class="form-label">高速阈值 H<select data-hq class="form-select"><option value="95">历史P95</option><option value="90" selected>历史P90</option><option value="85">历史P85</option><option value="80">历史P80</option><option value="75">历史P75</option><option value="70">历史P70</option></select></label>
+</div>
+<div class="legend"><span style="color:var(--viz-series-1)">▲ 扣费盈利</span><span style="color:var(--viz-series-2)">● 扣费亏损或持平</span><span>＋ 未来数据不足</span><span>点越大，收益绝对值越大</span><span data-count></span></div>
+<div class="facets">
+<div class="plot" data-n="3"><span>3日排名路径</span><svg role="img" aria-label="3日速度持续性与未来收益"></svg></div>
+<div class="plot" data-n="4"><span>4日排名路径</span><svg role="img" aria-label="4日速度持续性与未来收益"></svg></div>
+<div class="plot" data-n="5"><span>5日排名路径</span><svg role="img" aria-label="5日速度持续性与未来收益"></svg></div>
+<div class="plot" data-n="6"><span>6日排名路径</span><svg role="img" aria-label="6日速度持续性与未来收益"></svg></div>
+</div>
+<div class="text-small">水平虚线：持续性50分；纵向虚线：净改善速度0。点选任一买点查看下方排名与K线。</div>
+<div class="detail">
+<label class="form-label">买点明细<select class="form-select" data-event></select></label>
+<div data-summary aria-live="polite"></div>
+<div class="plot" data-price><svg role="img" aria-label="买点前后行业真实K线"></svg></div>
+<div class="plot" data-rank><svg role="img" aria-label="信号前6日60日涨幅排名路径"></svg></div>
+<div data-values class="text-small"></div>
+</div>
+<h3>持续性 × 速度：固定买点分组</h3>
+<div class="text-small">每格三行：笔数、扣费胜率、平均扣费收益。统一使用20日数据完整买点；每边10基点。</div>
+<div class="text-small group-key"><strong>P</strong>＝持续性分数；<strong>V</strong>＝日均改善速度（名/交易日，正数表示排名改善）；<strong>H</strong>＝该行业、该窗口在T日前252个交易日速度绝对值的<strong data-h-definition>P90</strong>，至少需要200个有效值。<br>若H缺失，则单列为“历史阈值缺失”，不进入下面五类。</div>
+<div class="table-responsive"><table class="table table-sm group-table"><thead><tr><th>窗口</th><th><span class="group-name">持续·非高速</span><span class="group-condition">V＞0<br>P≥50<br>|V|≤H</span></th><th><span class="group-name">持续·高速</span><span class="group-condition">V＞0<br>P≥50<br>|V|＞H</span></th><th><span class="group-name">低持续·非高速</span><span class="group-condition">V＞0<br>0＜P＜50<br>|V|≤H</span></th><th><span class="group-name">低持续·高速</span><span class="group-condition">V＞0<br>0＜P＜50<br>|V|＞H</span></th><th><span class="group-name">净退步/持平</span><span class="group-condition">V≤0<br>不再区分快慢</span></th></tr></thead><tbody data-table></tbody></table></div>
+<div class="text-small" data-foot></div>
+<div class="tooltip" role="tooltip" hidden></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script>
+(()=>{
+const root=document.getElementById('v09-path-returns-v15a');
+const data=__V15A_DATA__;
+const all=data.events;
+const q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)];
+let h=10,period='全期',hq=90,chosen=0;
+const pct=v=>v==null?'缺失':(v>0?'+':'')+v.toFixed(2)+'%';
+const color=e=>e.r[h]==null?'var(--muted-foreground)':e.r[h]>0?'var(--viz-series-1)':'var(--viz-series-2)';
+const eligible=()=>all.map((e,i)=>({...e,id:i})).filter(e=>period==='全期'||(e.date>='2018-01-01'&&e.complete));
+function base(el,height,xd,yd,xlabel,ylabel){
+ const w=el.getBoundingClientRect().width,m={left:68,right:22,top:28,bottom:56};
+ const svg=d3.select(el).select('svg').attr('viewBox',`0 0 ${w} ${height}`).attr('height',height);svg.selectAll('*').remove();
+ const x=d3.scaleLinear().domain(xd).range([m.left+6,w-m.right-6]);
+ const y=d3.scaleLinear().domain(yd).range([height-m.bottom-6,m.top+6]);
+ svg.append('rect').attr('data-chart-frame','').attr('x',m.left).attr('y',m.top).attr('width',w-m.left-m.right).attr('height',height-m.top-m.bottom).attr('fill','none').attr('stroke','var(--border)');
+ svg.append('g').attr('transform',`translate(0,${height-m.bottom})`).call(d3.axisBottom(x).ticks(w<400?4:6).tickSize(0).tickPadding(10)).call(g=>g.select('.domain').remove());
+ svg.append('g').attr('transform',`translate(${m.left},0)`).call(d3.axisLeft(y).ticks(4).tickSize(0).tickPadding(8)).call(g=>g.select('.domain').remove());
+ svg.append('text').attr('class','axis-title').attr('data-axis','x').attr('x',(w+m.left-m.right)/2).attr('y',height-8).attr('text-anchor','middle').text(xlabel);
+ svg.append('text').attr('class','axis-title').attr('data-axis','y').attr('x',m.left).attr('y',16).text(ylabel);
+ return {svg,x,y,w,height,m};
+}
+const padded=(values,refs=[])=>{let [a,b]=d3.extent(values.concat(refs).filter(Number.isFinite));const pad=(b-a||1)*.07;return[a-pad,b+pad]};
+function scatter(){
+ const es=eligible();const xd=padded(es.flatMap(e=>e.v),[0]);const yd=padded(es.flatMap(e=>e.p),[0,50]);
+ const size=d3.scaleSqrt().domain([0,d3.max(es,e=>Math.abs(e.r[h]||0))||1]).range([22,110]);
+ q('[data-count]').textContent=`${es.length}个买点 · ${es.filter(e=>e.r[h]!=null).length}个有效${h}日标签`;
+ qa('[data-n]').forEach(el=>{
+  const j=+el.dataset.n-3,{svg,x,y,w,height,m}=base(el,260,xd,yd,'日均改善速度（名/交易日）','持续性分数（分）');
+  for(const level of [0,50])svg.append('line').attr('x1',m.left).attr('x2',w-m.right).attr('y1',y(level)).attr('y2',y(level)).attr('stroke','var(--border)').attr('stroke-dasharray',level===50?'4 3':'');
+  svg.append('line').attr('x1',x(0)).attr('x2',x(0)).attr('y1',m.top).attr('y2',height-m.bottom).attr('stroke','var(--border)').attr('stroke-dasharray','4 3');
+  svg.selectAll('path.point').data([...es].sort((a,b)=>(a.id===chosen)-(b.id===chosen))).join('path').attr('class',e=>'point'+(e.id===chosen?' selected':''))
+   .attr('d',e=>d3.symbol().type(e.r[h]==null?d3.symbolCross:e.r[h]>0?d3.symbolTriangle:d3.symbolCircle).size(size(Math.abs(e.r[h]||0))+(e.id===chosen?25:0))())
+   .attr('transform',e=>`translate(${x(e.v[j])},${y(e.p[j])})`).attr('fill',color).attr('opacity',e=>e.id===chosen?1:.68);
+  const hit=svg.append('rect').attr('data-chart-hit','').attr('x',m.left).attr('y',m.top).attr('width',w-m.left-m.right).attr('height',height-m.top-m.bottom).attr('fill','transparent');
+  function nearest(ev){const [px,py]=d3.pointer(ev);return d3.least(es,e=>(x(e.v[j])-px)**2+(y(e.p[j])-py)**2)}
+  hit.on('pointermove',ev=>{const e=nearest(ev),tt=q('.tooltip'),rr=root.getBoundingClientRect();tt.hidden=false;tt.textContent=`${e.name} ${e.date}｜${j+3}日：持续性 ${e.p[j].toFixed(1)}，速度 ${e.v[j].toFixed(2)}｜${h}日 ${pct(e.r[h])}`;tt.style.left=Math.max(0,Math.min(ev.clientX-rr.left+8,rr.width-265))+'px';tt.style.top=(ev.clientY-rr.top+14)+'px'}).on('pointerleave',()=>q('.tooltip').hidden=true).on('click',ev=>{chosen=nearest(ev).id;q('[data-event]').value=chosen;q('.tooltip').hidden=true;scatter();detail()});
+ });
+}
+function detail(){
+ const e=all[chosen];root.dataset.selected=e.code+' '+e.date;
+ q('[data-summary]').textContent=`${e.name} ${e.code}｜信号 ${e.date}｜入场 ${e.entry}｜`+[1,3,5,10,20].map(k=>`${k}日 ${pct(e.r[k])}`).join(' · ');
+ q('[data-values]').textContent=[3,4,5,6].map((n,j)=>`${n}日：持续性${e.p[j].toFixed(1)} / 速度${e.v[j].toFixed(2)} / H=P${hq} ${e.qs[String(hq)][j]==null?'缺失':e.qs[String(hq)][j].toFixed(2)} / ${groupOf(e,j)}`).join('；');
+ const b=e.bars,px=base(q('[data-price]'),290,padded(b.map(r=>r[0]),[1]),padded(b.flatMap(r=>[r[3],r[4]])),'相对T日（1=次日开盘买入）','行业指数（点）');
+ const {svg,x,y,w,height,m}=px;
+ const future=Math.max(m.left,x(0)+1);svg.append('rect').attr('x',future).attr('y',m.top).attr('width',w-m.right-future).attr('height',height-m.bottom-m.top).attr('fill','var(--viz-series-1)').attr('opacity',.04);
+ const bw=Math.max(2,Math.min(10,(x(1)-x(0))*.65));
+ b.forEach(r=>{const c=r[5]>=r[2]?'var(--viz-series-1)':'var(--viz-series-2)';svg.append('line').attr('x1',x(r[0])).attr('x2',x(r[0])).attr('y1',y(r[3])).attr('y2',y(r[4])).attr('stroke',c);svg.append('rect').attr('x',x(r[0])-bw/2).attr('y',Math.min(y(r[2]),y(r[5]))).attr('width',bw).attr('height',Math.max(1,Math.abs(y(r[2])-y(r[5])))).attr('fill',c)});
+ for(const k of [0,1])svg.append('line').attr('x1',x(k)).attr('x2',x(k)).attr('y1',m.top).attr('y2',height-m.bottom).attr('stroke','var(--foreground)').attr('opacity',.6).attr('stroke-dasharray','3 3');
+ const entry=b.find(r=>r[0]===1);if(entry)svg.append('path').attr('d',d3.symbol().type(d3.symbolTriangle).size(90)()).attr('transform',`translate(${x(1)},${y(entry[2])})`).attr('fill','var(--foreground)');
+ const ranks=e.rank.map((v,i)=>[i-6,v]);const rp=base(q('[data-rank]'),205,padded(ranks.map(r=>r[0])),padded(e.rank,[7,15]).reverse(),'相对信号日（交易日）','60日涨幅排名（第1名在上）');
+ rp.svg.append('path').datum(ranks).attr('d',d3.line().x(r=>rp.x(r[0])).y(r=>rp.y(r[1]))).attr('fill','none').attr('stroke','var(--viz-series-1)').attr('stroke-width',2);
+ ranks.forEach(r=>{rp.svg.append('circle').attr('cx',rp.x(r[0])).attr('cy',rp.y(r[1])).attr('r',3).attr('fill','var(--viz-series-1)');rp.svg.append('text').attr('x',rp.x(r[0])).attr('y',rp.y(r[1])-8).attr('text-anchor',r[0]===-6?'start':r[0]===0?'end':'middle').text(r[1])});
+}
+function table(){
+ const s=data.stats.filter(r=>r['区间']===period&&r['观察期']===h&&r['H分位']===hq);
+ q('[data-h-definition]').textContent='P'+hq;
+ q('[data-foot]').textContent='* 小于20笔。各窗口历史速度阈值缺失：'+[3,4,5,6].map(n=>n+'日 '+s.find(r=>r['窗口']===n&&r['联合分组']==='历史阈值缺失')['事件数']+'笔').join('；')+'。';
+ q('[data-table]').innerHTML=[3,4,5,6].map(n=>'<tr><th>'+n+'日</th>'+data.groups.slice(0,5).map(g=>{const r=s.find(x=>x['窗口']===n&&x['联合分组']===g);return '<td>'+(!r||!r['事件数']?'0笔<br>—<br>—':r['事件数']+'笔'+(r['事件数']<20?'*':'')+'<br>'+(r['胜率']*100).toFixed(1)+'%<br>'+pct(r['平均扣费收益']*100))+'</td>'}).join('')+'</tr>').join('');
+}
+function groupOf(e,j){const H=e.qs[String(hq)][j],V=e.v[j],P=e.p[j];if(H==null)return '历史阈值缺失';if(V<=0)return '净退步/持平';if(P>=50)return V>H?'持续·高速':'持续·非高速';return V>H?'低持续·高速':'低持续·非高速'}
+function chooseOptions(){const es=eligible();q('[data-event]').innerHTML=es.map(e=>`<option value="${e.id}">${e.date} · ${e.name} · ${h}日 ${pct(e.r[h])}</option>`).join('');if(!es.some(e=>e.id===chosen))chosen=es[0].id;q('[data-event]').value=chosen}
+function draw(){scatter();detail();table();root.dataset.ready='true'}
+q('[data-h]').addEventListener('change',()=>{h=+q('[data-h]').value;chooseOptions();draw()});
+q('[data-period]').addEventListener('change',()=>{period=q('[data-period]').value;chooseOptions();draw()});
+q('[data-hq]').addEventListener('change',()=>{hq=+q('[data-hq]').value;detail();table()});
+q('[data-event]').addEventListener('change',()=>{chosen=+q('[data-event]').value;draw()});
+chooseOptions();new ResizeObserver(()=>draw()).observe(root);draw();
+})();
+</script>

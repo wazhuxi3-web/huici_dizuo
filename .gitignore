@@ -1,0 +1,11 @@
+**/__pycache__/
+*.py[cod]
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.log
+**/验收偏好_*.json
+**/桌面核验偏好_*.json
+.DS_Store
+Thumbs.db

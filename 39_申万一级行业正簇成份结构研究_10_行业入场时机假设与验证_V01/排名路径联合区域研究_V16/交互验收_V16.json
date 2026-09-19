@@ -1,0 +1,40 @@
+{
+  "通过": true,
+  "checks": [
+    {
+      "viewportWidth": 1024,
+      "matches": 985,
+      "selected": 58,
+      "complete": 199,
+      "width": 992,
+      "scroll": 992,
+      "axes": 14,
+      "plots": 7
+    },
+    {
+      "viewportWidth": 736,
+      "matches": 985,
+      "selected": 58,
+      "complete": 199,
+      "width": 704,
+      "scroll": 704,
+      "axes": 14,
+      "plots": 7
+    },
+    {
+      "viewportWidth": 360,
+      "matches": 985,
+      "selected": 58,
+      "complete": 199,
+      "width": 328,
+      "scroll": 328,
+      "axes": 14,
+      "plots": 7
+    }
+  ],
+  "errors": [],
+  "数值一致": true,
+  "区间与坐标切换": true,
+  "买点与图形联动": true,
+  "冻结规则未修改": true
+}
